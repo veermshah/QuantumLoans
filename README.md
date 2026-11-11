@@ -1,127 +1,114 @@
-# 🚀 Quantum Loans 🪙
+# Quantum Loans
 
-Welcome to **Quantum Loans**, your gateway to unlocking the potential of your cryptocurrency holdings without selling them! 💎🙌
+Overcollateralized crypto lending: deposit crypto as collateral, borrow cash
+against it without selling, and track loan health with live market data.
 
----
+**First place, Fintech Hackathon Challenge, [HackFin 2024: Quantum Drift](https://hackfin2024.devpost.com/)**
+([Devpost](https://devpost.com/software/quantumloans), [demo video](https://www.youtube.com/watch?v=nQ28joUHcSc))
 
-# 🎉 **First Place Winner** 🏆 – We're proud to announce that **Quantum Loans** won first place in our recent competition!
-## Access the demo video here - [Quamtum Loans Demo Video](https://www.youtube.com/watch?v=nQ28joUHcSc&embeds_referring_euri=https%3A%2F%2Fdevpost.com%2F&source_ve_path=MjM4NTE)
+**Live demo:** https://quantumloans.vercel.app
 
----
+![Borrow page with live Bitcoin price, LTV and the resulting transaction](docs/borrow.png)
 
-## 👥 Meet the Team
+| Home | Dashboard |
+|---|---|
+| ![Home](docs/home.png) | ![Dashboard with transaction history](docs/dashboard.png) |
 
-### Our Amazing Developers 👨‍💻✨
+## What it does
 
-- **Alan Roybal** [GitHub](https://github.com/AlanRoybal) 🌟
-- **Viswa Kotra** [GitHub](https://github.com/vk1815918) 🌟
-- **Veer Shah** [GitHub](https://github.com/veermshah) 🌟
+- **Borrow** against BTC or ETH collateral. The page pulls live prices from
+  CoinGecko and shows loan-to-value and the rate before you commit.
+- **Lend** tokens for a fixed term at a rate that rises with the amount.
+- **Crypto Health** scores an asset from its market data and opens a chat
+  that explains the risk in plain language.
+- **Dashboard** with wallet assets, a TradingView chart and transaction history.
+- **MetaMask** wallet connection.
 
----
+## About the hosted demo
 
-## 📖 Table of Contents
+The frontend is deployed on its own. The hackathon build talks to the Flask
+backend in `python-backend/` on `localhost:5000`, which isn't hosted, so the
+deployed site runs in a labeled **demo mode**: lend, borrow and transaction
+history are answered in the browser by a port of the backend's logic (same
+rate schedule, 2% borrow fee and response format), kept for the browser
+session. Nothing touches a chain or a wallet. Market data is still live. The
+AI chat on the Crypto Health page shows a note instead of an analysis.
 
-1. [Introduction](#introduction)
-2. [How It Works](#how-it-works)
-3. [🔥 FAQs](#-faqs)
+To point the frontend at a running backend instead, build with
+`VITE_API_URL=https://your-backend`. The shim lives in
+[`frontend/src/demoMode.js`](frontend/src/demoMode.js) and does nothing in local
+development.
 
----
+## Project layout
 
+- `frontend/`: React + Vite + Tailwind app (MUI charts, Spline 3D, MetaMask SDK)
+- `python-backend/`: Flask API for lending, borrowing and transaction history,
+  with a simulated token ledger and protocol
+- `hardhat/`: Solidity contract for supplying ETH to and borrowing USDC from
+  Compound
 
-## Introduction
+## Run locally
 
-## ⚙️ How to Run the Project
+Frontend:
 
-## To run Frontend:
-1. cd to frontend
-2. npm install
-3. npm run dev
+```sh
+cd frontend
+npm install
+npm run dev
+```
 
-## To run Backend
-1. cd to python-backend
-2. pip install -r requirements.txt
-3. python app.py
+Backend:
 
-### This takes care of everything, the backend makes the necessary calls to the solidity smart contracts
+```sh
+cd python-backend
+pip install -r requirements.txt
+python app.py
+```
 
+## Team
 
-Overcollateralized crypto loans allow you to access liquidity 💧 without parting with your valuable crypto assets. By depositing more collateral than the loan amount, you can borrow stablecoins or other cryptocurrencies safely and efficiently. 🛡️
+| | Main areas |
+|---|---|
+| **Veer Shah** ([@veermshah](https://github.com/veermshah)) | Landing, Lend, Borrow and Crypto Health pages, the AI risk chat, and most of the UI. Top contributor (14 of 36 commits). |
+| **Alan Roybal** ([@AlanRoybal](https://github.com/AlanRoybal)) | Navbar, dashboard, wallet assets and transaction history |
+| **Viswa Kotra** ([@vk1815918](https://github.com/vk1815918)) | Python backend and protocol model, Solidity contract, frontend-backend integration |
 
----
+## FAQs
 
-## How It Works
+### 1. What is an overcollateralized crypto loan?
 
-1. **Deposit Collateral** 🔒
-   - Lock up your cryptocurrency (e.g., Bitcoin ₿, Ethereum 🌐) as collateral.
-2. **Borrow Funds** 💰
-   - Borrow up to a certain percentage of your collateral's value in stablecoins or other cryptocurrencies.
-3. **Monitor Collateral Value** 📈
-   - Keep an eye 👀 on your collateral's market value to avoid liquidation.
-4. **Repay Loan** 🔄
-   - Pay back the loan amount plus interest to retrieve your collateral.
+An overcollateralized crypto loan requires you to deposit more cryptocurrency as collateral than the amount you wish to borrow. For example, to borrow $100 worth of stablecoins, you might need to lock up $150 worth of Bitcoin or Ethereum.
 
-> ⚠️ **Important:** If the value of your collateral drops below a specific threshold, it may be liquidated to repay the loan.
+### 2. Why do I need to overcollateralize my loan?
 
----
+Overcollateralization protects lenders against the volatility of cryptocurrency prices. By requiring more collateral, lenders mitigate the risk of the collateral's value decreasing sharply.
 
-## 🔥 FAQs
+### 3. How does overcollateralization work?
 
-### 1. ❓ What is an overcollateralized crypto loan?
+If you want to borrow $100, you'll deposit $150 of cryptocurrency as collateral. If the collateral's value drops significantly, you may need to add more funds or risk liquidation.
 
-An overcollateralized crypto loan requires you to deposit more cryptocurrency as collateral than the amount you wish to borrow. For example, to borrow $100 worth of stablecoins, you might need to lock up $150 worth of Bitcoin ₿ or Ethereum 🌐.
+### 4. What happens if my collateral’s value drops?
 
----
+If your collateral's value falls below a certain point, the platform may liquidate some or all of it to repay the loan, ensuring lenders recover their funds despite market fluctuations.
 
-### 2. 🤔 Why do I need to overcollateralize my loan?
+### 5. How much collateral do I need for a crypto loan?
 
-Overcollateralization protects lenders against the volatility 📊 of cryptocurrency prices. By requiring more collateral, lenders mitigate the risk of the collateral's value decreasing sharply.
+Collateral requirements vary by platform but typically start at **150%** of the loan amount. This means you'd need $150 in collateral for a $100 loan.
 
----
+### 6. What happens if my loan is liquidated?
 
-### 3. 🔍 How does overcollateralization work?
+Upon liquidation, the platform sells your collateral to repay the loan. You may lose part or all of your collateral and could still owe additional fees.
 
-If you want to borrow $100 💵, you'll deposit $150 of cryptocurrency as collateral. If the collateral's value drops significantly 📉, you may need to add more funds or risk liquidation.
+### 7. Can I get my collateral back?
 
----
+Yes! Once you repay your loan (including any interest or fees), you can withdraw your collateral. If your collateral hasn't been liquidated, you'll get back the full amount.
 
-### 4. ⚠️ What happens if my collateral’s value drops?
+### 8. Why choose an overcollateralized loan over selling crypto?
 
-If your collateral's value falls below a certain point, the platform may liquidate 💥 some or all of it to repay the loan, ensuring lenders recover their funds despite market fluctuations.
+- **Tax Efficiency**: Borrowing doesn't trigger taxable events.
+- **Investment Strategy**: Retain ownership of crypto assets expecting future value increase.
+- **Liquidity Needs**: Access funds without selling your holdings.
 
----
+### 9. Is there interest on overcollateralized loans?
 
-### 5. 📏 How much collateral do I need for a crypto loan?
-
-Collateral requirements vary by platform but typically start at **150%** of the loan amount. This means you'd need $150 in collateral for a $100 loan. 💎
-
----
-
-### 6. 🛑 What happens if my loan is liquidated?
-
-Upon liquidation, the platform sells your collateral to repay the loan. You may lose part or all of your collateral 😢 and could still owe additional fees.
-
----
-
-### 7. 🔄 Can I get my collateral back?
-
-Yes! 😊 Once you repay your loan (including any interest or fees), you can withdraw your collateral. If your collateral hasn't been liquidated, you'll get back the full amount. 🥳
-
----
-
-### 8. 💡 Why choose an overcollateralized loan over selling crypto?
-
-- **Tax Efficiency** 🧾: Borrowing doesn't trigger taxable events.
-- **Investment Strategy** 🚀: Retain ownership of crypto assets expecting future value increase.
-- **Liquidity Needs** 💦: Access funds without selling your holdings.
-
----
-
-### 9. 💸 Is there interest on overcollateralized loans?
-
-Yes, most platforms charge interest on loans. The rate depends on the platform and type of loan, and it can be fixed or variable. 📅
-
-
-## 🌟 Join Us in Building the Future of Finance
-### We appreciate your interest in Quantum Loans! If you're passionate about decentralized finance and want to contribute, feel free to fork our repository and submit a pull request. Let's revolutionize crypto lending together! 💪
-
-_Empowering you to achieve more with your crypto assets. 🚀🌕_
+Yes, most platforms charge interest on loans. The rate depends on the platform and type of loan, and it can be fixed or variable.
