@@ -1,9 +1,10 @@
-from web3 import Web3
+import os
 import json
+from web3 import Web3
 
 # Sepolia testnet provider URL (Infura example)
-provider = 'https://sepolia.infura.io/v3/2c57c0277e0141adbbbe5b061d778b88'
-private_key = '0xa8373047457385f4ed50b2503c99eca52cd1996ab96805a7642a83e70759e9d1'
+provider = os.environ['SEPOLIA_RPC_URL']
+private_key = os.environ['PRIVATE_KEY']
 account = '0x43471F4A26087E4faf8e7b0F65199F7F6F887f1c'
 
 web3 = Web3(Web3.HTTPProvider(provider))
