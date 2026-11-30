@@ -65,6 +65,8 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Optional keys: set `VITE_COINGECKO_API_KEY` in `frontend/.env.local` for a CoinGecko demo key (it works without one at a lower rate limit). `python-backend/compound-interaction.py` reads `SEPOLIA_RPC_URL` and `PRIVATE_KEY` from the environment.
+
 ## Team
 
 | | Main areas |
